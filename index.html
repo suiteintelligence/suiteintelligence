@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suite Intelligence | Business Travel Insider</title>
+<meta name="description" content="Suite Intelligence delivers insider business travel intelligence — hotel upgrades, loyalty programme strategies, lounge access and points maximisation for frequent travellers.">
+<meta name="keywords" content="hotel upgrades, business travel, loyalty programmes, lounge access, points strategy, travel hacks, frequent traveller">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --white: #FFFFFF;
+  --off-white: #F8F6F0;
+  --grey: #8A8A8A;
+  --border: rgba(201,168,76,0.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--white); font-family: 'Lato', sans-serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(13,27,42,0.95); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: 3px; color: var(--gold); }
+.nav-logo span { color: var(--white); font-weight: 300; font-size: 0.75rem; display: block; letter-spacing: 4px; margin-top: -4px; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--white); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; opacity: 0.8; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+.hero-tag {
+  font-size: 0.7rem; letter-spacing: 5px; color: var(--gold);
+  border: 1px solid var(--border); padding: 0.4rem 1.2rem;
+  margin-bottom: 2rem; text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900; line-height: 1;
+  color: var(--white); letter-spacing: -1px;
+  margin-bottom: 0.3rem;
+}
+.hero h1 span { color: var(--gold); }
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400; letter-spacing: 6px;
+  color: var(--white); opacity: 0.6;
+  margin-bottom: 2rem; text-transform: uppercase;
+}
+.hero-divider { width: 80px; height: 1px; background: var(--gold); margin: 0 auto 2rem; }
+.hero-desc {
+  max-width: 600px; font-size: 1.1rem; line-height: 1.8;
+  color: var(--white); opacity: 0.7; margin-bottom: 3rem;
+}
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+}
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+  padding: 0.9rem 2.5rem; font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-secondary {
+  border: 1px solid var(--gold); color: var(--gold);
+  padding: 0.9rem 2.5rem; font-weight: 400; font-size: 0.85rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s;
+}
+.btn-secondary:hover { background: rgba(201,168,76,0.1); }
+
+/* STATS */
+.stats {
+  background: rgba(201,168,76,0.05);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem;
+  display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; color: var(--gold); font-weight: 700;
+}
+.stat-label { font-size: 0.75rem; letter-spacing: 2px; opacity: 0.6; text-transform: uppercase; margin-top: 0.3rem; }
+
+/* PILLARS */
+.pillars { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  font-size: 0.7rem; letter-spacing: 4px; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+  margin-bottom: 3rem; max-width: 500px;
+}
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.pillar {
+  border: 1px solid var(--border);
+  padding: 2rem; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.pillar::before {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 3px; height: 0;
+  background: var(--gold); transition: height 0.3s;
+}
+.pillar:hover::before { height: 100%; }
+.pillar:hover { border-color: var(--gold); background: rgba(201,168,76,0.03); }
+.pillar-num { font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); opacity: 0.6; margin-bottom: 1rem; }
+.pillar h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+.pillar p { font-size: 0.9rem; line-height: 1.7; opacity: 0.7; }
+
+/* ABOUT */
+.about {
+  background: rgba(201,168,76,0.04);
+  border-top: 1px solid var(--border);
+  padding: 6rem 2rem;
+}
+.about-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-text .section-title { margin-bottom: 1.5rem; }
+.about-text p { font-size: 1rem; line-height: 1.8; opacity: 0.75; margin-bottom: 1.5rem; }
+.about-credentials { display: flex; flex-direction: column; gap: 1rem; }
+.credential {
+  border-left: 2px solid var(--gold);
+  padding-left: 1.2rem;
+}
+.credential strong { display: block; font-size: 0.95rem; color: var(--gold); }
+.credential span { font-size: 0.85rem; opacity: 0.6; }
+
+/* LATEST */
+.latest { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+.videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.video-card {
+  border: 1px solid var(--border); padding: 2rem;
+  transition: all 0.3s; text-decoration: none; color: var(--white);
+  display: block;
+}
+.video-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.03); }
+.video-tag { font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; }
+.video-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1.4; margin-bottom: 0.8rem; }
+.video-card p { font-size: 0.85rem; opacity: 0.6; line-height: 1.6; }
+.video-arrow { margin-top: 1.5rem; color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; }
+
+/* CONTACT */
+.contact {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+  padding: 6rem 2rem; text-align: center;
+}
+.contact .section-title { margin: 0 auto 1rem; }
+.contact p { opacity: 0.6; margin-bottom: 2rem; }
+.contact-email {
+  display: inline-block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--gold);
+  text-decoration: none; border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem; transition: border-color 0.3s;
+}
+.contact-email:hover { border-color: var(--gold); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem; text-align: center;
+  font-size: 0.8rem; opacity: 0.4; letter-spacing: 1px;
+}
+.footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1rem; }
+.footer-links a { color: var(--white); text-decoration: none; opacity: 0.6; }
+.footer-links a:hover { opacity: 1; color: var(--gold); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .about-inner { grid-template-columns: 1fr; }
+  .stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    SUITE<span>INTELLIGENCE</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#content">Content</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Business Travel Intelligence</div>
+  <h1>SUITE<br><span>INTELLIGENCE</span></h1>
+  <div class="hero-sub">Travel Smarter. Earn More.</div>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">Insider strategies for the frequent business traveller. Hotel upgrades, loyalty programme maximisation, lounge access and points intelligence — from someone who has spent 25 years on both sides of the check-in desk.</p>
+  <div class="hero-cta">
+    <a href="https://www.youtube.com/@SuiteIntelligence" class="btn-primary">Watch on YouTube</a>
+    <a href="#contact" class="btn-secondary">Work With Us</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">25+</div>
+    <div class="stat-label">Years Industry Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">£15–35</div>
+    <div class="stat-label">Average CPM Range</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Platforms</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">EMEA</div>
+    <div class="stat-label">Primary Audience</div>
+  </div>
+</div>
+
+<section class="pillars" id="topics">
+  <div class="section-tag">What We Cover</div>
+  <h2 class="section-title">Five Content Pillars That Drive Real Results</h2>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Hotel Upgrade Tactics</h3>
+      <p>The exact scripts, timing strategies and loyalty behaviours that get business travellers from standard rooms to suites — without paying suite prices.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Loyalty Programme Mastery</h3>
+      <p>IHG, Marriott, Hilton, Accor — which programmes deliver real value for European business travellers and exactly how to extract it.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Lounge Access Intelligence</h3>
+      <p>Priority Pass, Dragon Pass, credit card access, status routes — a complete guide to never paying full price for airport lounge access again.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <h3>Business Travel Gear</h3>
+      <p>The luggage, tech, eSIMs and accessories that experienced road warriors actually use — tested over hundreds of trips across Europe and MENA.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">05</div>
+      <h3>Flight & Airline Strategy</h3>
+      <p>Upgrade bidding, business class booking windows, alliance routing strategies and the airline programmes worth your time in 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-tag">About Suite Intelligence</div>
+      <h2 class="section-title">Insider Knowledge. Real Results.</h2>
+      <p>Suite Intelligence is a specialist business travel content channel delivering actionable intelligence for frequent travellers across Europe, Morocco and MENA. Every strategy we share comes from 25+ years of direct industry experience — not travel blogging.</p>
+      <p>Our content is produced for professionals who travel regularly for work and want to travel better, spend less and earn more from every trip.</p>
+      <a href="https://www.youtube.com/@SuiteIntelligence" class="btn-primary" style="display:inline-block; margin-top:1rem;">Subscribe on YouTube</a>
+    </div>
+    <div class="about-credentials">
+      <div class="credential">
+        <strong>Industry Background</strong>
+        <span>25+ years in travel, hospitality & tourism across Europe, Morocco & MENA</span>
+      </div>
+      <div class="credential">
+        <strong>Board-Level Experience</strong>
+        <span>Senior leadership and P&L ownership across major international hotel and travel groups</span>
+      </div>
+      <div class="credential">
+        <strong>Consulting Practice</strong>
+        <span>Founder of a London-based travel & hospitality consultancy — digital transformation across Europe and MENA</span>
+      </div>
+      <div class="credential">
+        <strong>Languages</strong>
+        <span>English, Spanish, French, Arabic, Catalan</span>
+      </div>
+      <div class="credential">
+        <strong>Platforms</strong>
+        <span>YouTube · Instagram @suiteintelligence · TikTok @suiteintelligence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="latest" id="content">
+  <div class="section-tag">Latest Content</div>
+  <h2 class="section-title">Recent Intelligence</h2>
+  <div class="videos-grid">
+    <a href="https://www.youtube.com/@SuiteIntelligence" class="video-card">
+      <div class="video-tag">Hotel Strategy</div>
+      <h3>5 Hotel Upgrade Secrets Your Front Desk Will Never Tell You</h3>
+      <p>The exact tactics that get business travellers into suites — from a 25-year hospitality industry insider.</p>
+      <div class="video-arrow">WATCH NOW →</div>
+    </a>
+    <a href="https://www.youtube.com/@SuiteIntelligence" class="video-card">
+      <div class="video-tag">Loyalty Programmes</div>
+      <h3>The Best Hotel Loyalty Programme for UK Business Travellers in 2026</h3>
+      <p>IHG vs Marriott vs Hilton — an honest breakdown of which programme delivers real value for European road warriors.</p>
+      <div class="video-arrow">WATCH NOW →</div>
+    </a>
+    <a href="https://www.youtube.com/@SuiteIntelligence" class="video-card">
+      <div class="video-tag">Lounge Access</div>
+      <h3>How to Get Airport Lounge Access Without Paying Full Price</h3>
+      <p>Priority Pass, credit card routes and status shortcuts — the complete 2026 guide to free lounge access.</p>
+      <div class="video-arrow">WATCH NOW →</div>
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title" style="max-width:400px; margin: 0 auto 1rem;">Partner With Suite Intelligence</h2>
+  <p>For brand partnerships, sponsorships, affiliate programme enquiries and media collaborations.</p>
+  <a href="/cdn-cgi/l/email-protection#7e171018113e4d131d11100d0b120a171019501b0d" class="contact-email"><span class="__cf_email__" data-cfemail="137a7d757c53207e707c7d60667f677a7d743d7660">[email&#160;protected]</span></a>
+  <div style="margin-top:3rem; display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+    <a href="https://www.youtube.com/@SuiteIntelligence" class="btn-secondary">YouTube</a>
+    <a href="https://www.instagram.com/suiteintelligence" class="btn-secondary">Instagram</a>
+    <a href="https://www.tiktok.com/@suiteintelligence" class="btn-secondary">TikTok</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#content">Content</a>
+    <a href="#topics">Topics</a>
+    <a href="#contact">Contact</a>
+    <a href="/cdn-cgi/l/email-protection#1970777f76
